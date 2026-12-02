@@ -1,5 +1,7 @@
 # foodall
 
+**Ссылка на работающий сервис:** https://foodall.onrender.com/
+
 ## Что умеет
 
 1. Поиск по категории и городам из whitelist  
