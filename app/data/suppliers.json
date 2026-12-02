@@ -1,0 +1,274 @@
+[
+  {
+    "id": "efko-ingredients",
+    "name": "ЭФКО Пищевые Ингредиенты",
+    "categories": ["ingredients"],
+    "regions": ["Москва"],
+    "contacts": { "phone": "8-800-250-02-20", "email": "food@efko.ru" },
+    "website": "https://b2b.efko.ru/",
+    "source": "https://b2b.efko.ru/contacts/",
+    "moq": null,
+    "price_hint": null,
+    "certificates": null,
+    "delivery_terms": "Пищевые ингредиенты (жиры, маргарины, ЗМЖ) для производителей",
+    "notes": "ГК ЭФКО; управляющая компания в Москве.",
+    "field_meta": {
+      "contacts": "confirmed", "moq": "unknown", "price_hint": "unknown",
+      "certificates": "unknown", "delivery_terms": "inferred", "notes": "confirmed", "regions": "confirmed"
+    }
+  },
+  {
+    "id": "barco-spb",
+    "name": "Barco Group",
+    "categories": ["ingredients"],
+    "regions": ["Санкт-Петербург"],
+    "contacts": { "form_url": "https://www.barco-group.com/" },
+    "website": "https://www.barco-group.com/",
+    "source": "https://www.barco-group.com/about",
+    "moq": null,
+    "price_hint": null,
+    "certificates": null,
+    "delivery_terms": "Опт продуктов и ингредиентов; склады в СПб и Москве",
+    "notes": "Головной офис в Санкт-Петербурге.",
+    "field_meta": {
+      "contacts": "confirmed", "moq": "unknown", "price_hint": "unknown",
+      "certificates": "unknown", "delivery_terms": "confirmed", "notes": "confirmed", "regions": "confirmed"
+    }
+  },
+  {
+    "id": "sibprod-nsk",
+    "name": "Сибирский продукт",
+    "categories": ["ingredients"],
+    "regions": ["Новосибирск"],
+    "contacts": { "phone": "8-800-200-54-10" },
+    "website": "https://www.sibprod.pro/",
+    "source": "https://www.sibprod.pro/",
+    "moq": null,
+    "price_hint": null,
+    "certificates": null,
+    "delivery_terms": "Дистрибуция продуктов питания; склады в Новосибирске",
+    "notes": "Новосибирск, ул. Дунайская, 19/1.",
+    "field_meta": {
+      "contacts": "confirmed", "moq": "unknown", "price_hint": "unknown",
+      "certificates": "unknown", "delivery_terms": "confirmed", "notes": "confirmed", "regions": "confirmed"
+    }
+  },
+  {
+    "id": "dalimo-ekb-ing",
+    "name": "Далимо — Екатеринбург (ингредиенты / food)",
+    "categories": ["ingredients"],
+    "regions": ["Екатеринбург"],
+    "contacts": { "form_url": "https://dalimo.com/" },
+    "website": "https://dalimo.com/",
+    "source": "https://dalimo.com/about/",
+    "moq": null,
+    "price_hint": null,
+    "certificates": null,
+    "delivery_terms": "Филиал федеральной дистрибуции в Екатеринбурге",
+    "notes": "Филиал в Екатеринбурге с 2020 (по данным сайта).",
+    "field_meta": {
+      "contacts": "confirmed", "moq": "unknown", "price_hint": "unknown",
+      "certificates": "unknown", "delivery_terms": "confirmed", "notes": "inferred", "regions": "confirmed"
+    }
+  },
+  {
+    "id": "barco-kzn",
+    "name": "Barco Group — поставки в Казань",
+    "categories": ["ingredients"],
+    "regions": ["Казань"],
+    "contacts": { "form_url": "https://www.barco-group.com/" },
+    "website": "https://www.barco-group.com/",
+    "source": "https://www.barco-group.com/about",
+    "moq": null,
+    "price_hint": null,
+    "certificates": null,
+    "delivery_terms": "Оптовые поставки, география включает Казань",
+    "notes": "Казань указана в географии поставок на сайте компании.",
+    "field_meta": {
+      "contacts": "confirmed", "moq": "unknown", "price_hint": "unknown",
+      "certificates": "unknown", "delivery_terms": "confirmed", "notes": "confirmed", "regions": "confirmed"
+    }
+  },
+
+  {
+    "id": "miratorg-msk",
+    "name": "Мираторг",
+    "categories": ["finished-goods"],
+    "regions": ["Москва"],
+    "contacts": { "form_url": "https://miratorg.ru/" },
+    "website": "https://miratorg.ru/",
+    "source": "https://miratorg.ru/",
+    "moq": null,
+    "price_hint": null,
+    "certificates": null,
+    "delivery_terms": "Мясная продукция и полуфабрикаты, B2B и ритейл",
+    "notes": "Крупный агрохолдинг РФ.",
+    "field_meta": {
+      "contacts": "confirmed", "moq": "unknown", "price_hint": "unknown",
+      "certificates": "unknown", "delivery_terms": "inferred", "notes": "confirmed", "regions": "confirmed"
+    }
+  },
+  {
+    "id": "cherkizovo-msk",
+    "name": "Группа Черкизово",
+    "categories": ["finished-goods"],
+    "regions": ["Москва"],
+    "contacts": { "form_url": "https://cherkizovo.com/" },
+    "website": "https://cherkizovo.com/",
+    "source": "https://cherkizovo.com/",
+    "moq": null,
+    "price_hint": null,
+    "certificates": null,
+    "delivery_terms": "Мясопереработка и готовая продукция",
+    "notes": "Штаб-квартира в Москве.",
+    "field_meta": {
+      "contacts": "confirmed", "moq": "unknown", "price_hint": "unknown",
+      "certificates": "unknown", "delivery_terms": "inferred", "notes": "confirmed", "regions": "confirmed"
+    }
+  },
+  {
+    "id": "dalimo-spb",
+    "name": "Далимо — Санкт-Петербург",
+    "categories": ["finished-goods"],
+    "regions": ["Санкт-Петербург"],
+    "contacts": { "form_url": "https://dalimo.com/" },
+    "website": "https://dalimo.com/",
+    "source": "https://dalimo.com/about/",
+    "moq": null,
+    "price_hint": null,
+    "certificates": null,
+    "delivery_terms": "Филиал федеральной дистрибуции в СПб",
+    "notes": "Филиал в Санкт-Петербурге с 2019 (по данным сайта).",
+    "field_meta": {
+      "contacts": "confirmed", "moq": "unknown", "price_hint": "unknown",
+      "certificates": "unknown", "delivery_terms": "confirmed", "notes": "inferred", "regions": "confirmed"
+    }
+  },
+  {
+    "id": "retail-expert-ekb",
+    "name": "Retail Expert — Екатеринбург",
+    "categories": ["finished-goods"],
+    "regions": ["Екатеринбург"],
+    "contacts": { "form_url": "https://retail-expert-russia.com/" },
+    "website": "https://retail-expert-russia.com/",
+    "source": "https://retail-expert-russia.com/",
+    "moq": null,
+    "price_hint": null,
+    "certificates": null,
+    "delivery_terms": "Дистрибуция FMCG/продуктов; РЦ в Екатеринбурге",
+    "notes": "РЦ Екатеринбург указан на сайте.",
+    "field_meta": {
+      "contacts": "confirmed", "moq": "unknown", "price_hint": "unknown",
+      "certificates": "unknown", "delivery_terms": "confirmed", "notes": "confirmed", "regions": "confirmed"
+    }
+  },
+  {
+    "id": "retail-expert-kzn",
+    "name": "Retail Expert — Казань",
+    "categories": ["finished-goods"],
+    "regions": ["Казань"],
+    "contacts": { "form_url": "https://retail-expert-russia.com/" },
+    "website": "https://retail-expert-russia.com/",
+    "source": "https://retail-expert-russia.com/",
+    "moq": null,
+    "price_hint": null,
+    "certificates": null,
+    "delivery_terms": "Дистрибуция продуктов питания; РЦ в Казани",
+    "notes": "РЦ Казань указан на сайте.",
+    "field_meta": {
+      "contacts": "confirmed", "moq": "unknown", "price_hint": "unknown",
+      "certificates": "unknown", "delivery_terms": "confirmed", "notes": "confirmed", "regions": "confirmed"
+    }
+  },
+
+  {
+    "id": "huhtamaki-msk",
+    "name": "Хухтамаки СНГ (Huhtamaki)",
+    "categories": ["packaging"],
+    "regions": ["Москва"],
+    "contacts": { "phone": "+7 (495) 783-37-31", "email": "info@ru.huhtamaki.com" },
+    "website": "https://www.huhtamaki.com/ru/",
+    "source": "https://www.huhtamaki.com/ru/",
+    "moq": null,
+    "price_hint": null,
+    "certificates": ["ISO", "BRC", "FSC"],
+    "delivery_terms": "Пищевая упаковка и одноразовая посуда (Ивантеевка, МО)",
+    "notes": "Крупный производитель упаковки в РФ/СНГ.",
+    "field_meta": {
+      "contacts": "confirmed", "moq": "unknown", "price_hint": "unknown",
+      "certificates": "inferred", "delivery_terms": "confirmed", "notes": "confirmed", "regions": "confirmed"
+    }
+  },
+  {
+    "id": "packaging-systems-msk",
+    "name": "АО «Упаковочные системы»",
+    "categories": ["packaging"],
+    "regions": ["Москва"],
+    "contacts": { "phone": "+7 (495) 787-80-00" },
+    "website": "https://www.packaging-systems.ru/",
+    "source": "https://www.packaging-systems.ru/",
+    "moq": null,
+    "price_hint": null,
+    "certificates": null,
+    "delivery_terms": "Комбинированная картонная упаковка для напитков и молочки; фабрика в Лобне",
+    "notes": "Бывшее российское подразделение Tetra Pak.",
+    "field_meta": {
+      "contacts": "confirmed", "moq": "unknown", "price_hint": "unknown",
+      "certificates": "unknown", "delivery_terms": "confirmed", "notes": "confirmed", "regions": "confirmed"
+    }
+  },
+  {
+    "id": "molopak-msk",
+    "name": "МолоПак",
+    "categories": ["packaging"],
+    "regions": ["Москва"],
+    "contacts": { "phone": "+7 (499) 642-5-642", "email": "info@promupac.com" },
+    "website": "https://promupac.com/",
+    "source": "https://promupac.com/",
+    "moq": null,
+    "price_hint": null,
+    "certificates": ["ISO 22000"],
+    "delivery_terms": "Картонная и асептическая упаковка; производство в Чехове (МО)",
+    "notes": "Производитель аналогов Pure-Pak / Tetra Pak форматов.",
+    "field_meta": {
+      "contacts": "confirmed", "moq": "unknown", "price_hint": "unknown",
+      "certificates": "confirmed", "delivery_terms": "confirmed", "notes": "confirmed", "regions": "confirmed"
+    }
+  },
+  {
+    "id": "gotek-spb",
+    "name": "ГОТЭК",
+    "categories": ["packaging"],
+    "regions": ["Санкт-Петербург"],
+    "contacts": { "form_url": "https://www.gotek.ru/" },
+    "website": "https://www.gotek.ru/",
+    "source": "https://www.gotek.ru/",
+    "moq": null,
+    "price_hint": null,
+    "certificates": null,
+    "delivery_terms": "Картонная и гибкая упаковка для food; покрытие СЗФО",
+    "notes": "Крупный российский производитель упаковки.",
+    "field_meta": {
+      "contacts": "confirmed", "moq": "unknown", "price_hint": "unknown",
+      "certificates": "unknown", "delivery_terms": "inferred", "notes": "confirmed", "regions": "inferred"
+    }
+  },
+  {
+    "id": "arnest-ekb",
+    "name": "Арнест Упаковочные Решения",
+    "categories": ["packaging"],
+    "regions": ["Екатеринбург"],
+    "contacts": { "form_url": "https://cans.ru/" },
+    "website": "https://cans.ru/",
+    "source": "https://cans.ru/",
+    "moq": null,
+    "price_hint": null,
+    "certificates": null,
+    "delivery_terms": "Алюминиевая банка и крышка; завод на Урале (Аргаяш / Челябинская обл.)",
+    "notes": "Привязка к покрытию Екатеринбург/Урал для демо; уточняйте склад на сайте.",
+    "field_meta": {
+      "contacts": "confirmed", "moq": "unknown", "price_hint": "unknown",
+      "certificates": "unknown", "delivery_terms": "confirmed", "notes": "inferred", "regions": "inferred"
+    }
+  }
+]

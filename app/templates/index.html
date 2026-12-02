@@ -1,0 +1,199 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="hero">
+  <a class="brand" href="/" aria-label="foodall">
+    <span class="brand-word">
+      <span class="brand-food">food</span><span class="brand-all">all</span>
+    </span>
+    <svg class="brand-route" viewBox="0 0 96 12" aria-hidden="true" focusable="false">
+      <path
+        d="M2 9 H18 L28 3 H46 L56 9 H74 L84 3 H94"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="square"
+        stroke-linejoin="miter"
+      />
+      <circle class="brand-dot" cx="2" cy="9" r="1.75" />
+      <circle class="brand-dot" cx="94" cy="3" r="1.75" />
+    </svg>
+  </a>
+  <h1>Поставщики еды по городу и категории</h1>
+  <p class="lede">
+    Выберите категорию и города покрытия, откройте досье и решите, с кем
+    связаться первым
+  </p>
+  <p class="mvp-note">
+    Покрытие: {{ supported_cities | join(", ") }} · категории демо —
+    ингредиенты, готовая продукция, упаковка
+  </p>
+</header>
+
+<form class="search-panel" method="post" action="/search" id="search-form">
+  <div class="fields">
+    <div class="combobox-field">
+      <label for="category-input">Категория</label>
+      <div class="input-wrap">
+        <input
+          id="category-input"
+          type="text"
+          autocomplete="off"
+          placeholder="Категория"
+          value="{% if selected_category %}{% for category in categories %}{% if category.value == selected_category %}{{ category_labels[category] }}{% endif %}{% endfor %}{% endif %}"
+        />
+        <div id="category-suggestions" class="suggest-list" hidden></div>
+      </div>
+      <input
+        id="category-value"
+        type="hidden"
+        name="category"
+        value="{{ selected_category or '' }}"
+      />
+      <script type="application/json" id="category-options">
+        [
+          {% for category in categories %}
+          {"value": {{ category.value | tojson }}, "label": {{ category_labels[category] | tojson }}}{% if not loop.last %},{% endif %}
+          {% endfor %}
+        ]
+      </script>
+    </div>
+
+    <div class="combobox-field city-combobox">
+      <label for="city-input">Город</label>
+      <div class="input-wrap">
+        <input
+          id="city-input"
+          type="text"
+          autocomplete="off"
+          placeholder="Город"
+        />
+        <div id="city-suggestions" class="suggest-list" hidden></div>
+      </div>
+      <script type="application/json" id="city-options">
+        {{ supported_cities | list | tojson }}
+      </script>
+      <div id="city-chips" class="city-chips" aria-live="polite">
+        {% for city in selected_cities %}
+        <span class="city-chip" data-city="{{ city }}">
+          <button type="button" class="chip-remove" aria-label="Убрать {{ city }}">×</button>
+          <span class="chip-label">{{ city }}</span>
+          <input type="hidden" name="cities" value="{{ city }}" />
+        </span>
+        {% endfor %}
+      </div>
+      <p class="hint">Можно выбрать несколько городов</p>
+    </div>
+  </div>
+  <button type="submit">Найти поставщиков</button>
+  {% if error %}
+  <p class="error">{{ error }}</p>
+  {% endif %}
+</form>
+
+{% if searched %}
+<section class="results-layout">
+  <aside class="rank-panel">
+    <div class="section-head">
+      <h2>С кем связаться</h2>
+      {% if ranking %}
+      <p>
+        {% if ranking.ai_mode == "online" %}
+        <span class="ai-mode ai-mode-online">online</span> · краткий приоритет
+        {% else %}
+        <span class="ai-mode">offline</span> · приоритет по правилам
+        {% endif %}
+      </p>
+      {% else %}
+      <p>Появится после поиска</p>
+      {% endif %}
+    </div>
+
+    {% if ranking and ranking.warning %}
+    <p class="warning">{{ ranking.warning }}</p>
+    {% endif %}
+
+    {% if ranking and ranking.ranked %}
+    <ol class="rank-list">
+      {% for item in ranking.ranked %}
+      <li>
+        <div class="rank-top">
+          <span class="rank-index">{{ loop.index }}</span>
+          <a href="/suppliers/{{ item.supplier.id }}">{{ item.supplier.name }}</a>
+        </div>
+        <p class="contacts">{{ format_contacts(item.supplier) }}</p>
+        <p class="why">{{ item.rationale }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+    {% endif %}
+  </aside>
+
+  <div class="results-main">
+    <div class="section-head">
+      <h2>Результаты</h2>
+      <p>
+        {% if city_unsupported %}
+          Город не в покрытии
+        {% elif results is none %}
+          Поиск не выполнен
+        {% elif results|length == 0 %}
+          {% if selected_cities %}
+            Нет поставщиков в выбранных городах по этой категории
+          {% else %}
+            Ничего не найдено по заданным критериям
+          {% endif %}
+        {% else %}
+          {{ results|length }} в выбранных городах
+          {% if selected_cities %}
+            ({{ selected_cities | join(", ") }})
+          {% endif %}
+        {% endif %}
+      </p>
+    </div>
+
+    {% if city_unsupported %}
+    <div class="empty">
+      Добавьте города только из списка покрытия топ-5. Мы не подставляем «похожие»
+      города и не выдумываем поставщиков
+    </div>
+    {% elif results is none or results|length == 0 %}
+    <div class="empty">
+      {% if selected_cities %}
+        В выбранных городах нет кандидатов по этой категории. Добавьте города
+        покрытия или смените категорию
+      {% else %}
+        Выберите хотя бы один город покрытия. Мы не вываливаем всю категорию
+        без географии
+      {% endif %}
+    </div>
+    {% else %}
+    <ul class="result-list">
+      {% for item in results %}
+      <li>
+        <div class="result-primary">
+          <a href="/suppliers/{{ item.supplier.id }}"><strong>{{ item.supplier.name }}</strong></a>
+          <div class="contacts">{{ format_contacts(item.supplier) }}</div>
+        </div>
+        <div class="result-secondary">
+          <div class="meta">
+            {% for cat in item.supplier.categories %}{{ category_labels[cat] }}{% if not loop.last %} · {% endif %}{% endfor %}
+          </div>
+          <div class="geo">{{ item.geography_signal }}</div>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/search-combobox.js?v=fieldtip3" defer></script>
+<script>
+  document.querySelectorAll(".chip-remove").forEach((btn) => {
+    btn.addEventListener("click", () => btn.closest(".city-chip")?.remove());
+  });
+</script>
+{% endblock %}

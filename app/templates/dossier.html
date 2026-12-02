@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block title %}{{ supplier.name }} · foodall{% endblock %}
+{% block content %}
+<article class="dossier">
+  <p class="eyebrow"><a href="/">← К поиску</a></p>
+  <header>
+    <h1>{{ supplier.name }}</h1>
+    <p class="meta">
+      {% for cat in supplier.categories %}{{ category_labels[cat] }}{% if not loop.last %} · {% endif %}{% endfor %}
+    </p>
+  </header>
+
+  <div class="honesty-note">
+    Поля прототипа могут быть помечены как <strong>demo</strong> или
+    <strong>inferred</strong>. Перед решением сверьте источник
+  </div>
+
+  <section class="dossier-grid">
+    <div class="field-row">
+      <div class="field-label">
+        <span>Контакты</span>
+        <span class="badge badge-{{ supplier.field_meta.contacts }}">{{ confidence_labels[supplier.field_meta.contacts] }}</span>
+      </div>
+      <div class="field-value">
+        {% if supplier.contacts.phone or supplier.contacts.email or supplier.contacts.form_url %}
+        <ul class="plain">
+          {% if supplier.contacts.phone %}<li>Тел.: {{ supplier.contacts.phone }}</li>{% endif %}
+          {% if supplier.contacts.email %}<li>Email: {{ supplier.contacts.email }}</li>{% endif %}
+          {% if supplier.contacts.form_url %}
+          <li>Форма: <a href="{{ supplier.contacts.form_url }}" target="_blank" rel="noreferrer">{{ supplier.contacts.form_url }}</a></li>
+          {% endif %}
+        </ul>
+        {% else %}
+        <span class="unknown">Контакты неизвестны</span>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field-label">
+        <span>Сайт / источник</span>
+        <span class="badge badge-demo">demo</span>
+      </div>
+      <div class="field-value">
+        {% if supplier.website %}
+        <div>Сайт: <a href="{{ supplier.website }}" target="_blank" rel="noreferrer">{{ supplier.website }}</a></div>
+        {% else %}
+        <div class="unknown">Сайт не указан</div>
+        {% endif %}
+        <div>Источник: {{ supplier.source }}</div>
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field-label">
+        <span>Регион работы</span>
+        <span class="badge badge-{{ supplier.field_meta.regions }}">{{ confidence_labels[supplier.field_meta.regions] }}</span>
+      </div>
+      <div class="field-value">{{ supplier.regions | join(", ") }}</div>
+    </div>
+
+    <div class="field-row">
+      <div class="field-label">
+        <span>Мин. объём заказа</span>
+        <span class="badge badge-{{ supplier.field_meta.moq }}">{{ confidence_labels[supplier.field_meta.moq] }}</span>
+      </div>
+      <div class="field-value">{% if supplier.moq %}{{ supplier.moq }}{% else %}<span class="unknown">неизвестно</span>{% endif %}</div>
+    </div>
+
+    <div class="field-row">
+      <div class="field-label">
+        <span>Примерная цена</span>
+        <span class="badge badge-{{ supplier.field_meta.price_hint }}">{{ confidence_labels[supplier.field_meta.price_hint] }}</span>
+      </div>
+      <div class="field-value">{% if supplier.price_hint %}{{ supplier.price_hint }}{% else %}<span class="unknown">неизвестно</span>{% endif %}</div>
+    </div>
+
+    <div class="field-row">
+      <div class="field-label">
+        <span>Документы / сертификаты</span>
+        <span class="badge badge-{{ supplier.field_meta.certificates }}">{{ confidence_labels[supplier.field_meta.certificates] }}</span>
+      </div>
+      <div class="field-value">
+        {% if supplier.certificates %}{{ supplier.certificates | join(", ") }}{% else %}<span class="unknown">неизвестно</span>{% endif %}
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field-label">
+        <span>Условия доставки</span>
+        <span class="badge badge-{{ supplier.field_meta.delivery_terms }}">{{ confidence_labels[supplier.field_meta.delivery_terms] }}</span>
+      </div>
+      <div class="field-value">{% if supplier.delivery_terms %}{{ supplier.delivery_terms }}{% else %}<span class="unknown">неизвестно</span>{% endif %}</div>
+    </div>
+
+    <div class="field-row">
+      <div class="field-label">
+        <span>Заметки</span>
+        <span class="badge badge-{{ supplier.field_meta.notes }}">{{ confidence_labels[supplier.field_meta.notes] }}</span>
+      </div>
+      <div class="field-value">{% if supplier.notes %}{{ supplier.notes }}{% else %}<span class="unknown">нет заметок</span>{% endif %}</div>
+    </div>
+  </section>
+</article>
+{% endblock %}

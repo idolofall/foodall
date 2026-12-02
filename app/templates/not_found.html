@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Не найдено · foodall{% endblock %}
+{% block content %}
+<article class="dossier">
+  <p class="eyebrow"><a href="/">← К поиску</a></p>
+  <header>
+    <h1>Поставщик не найден</h1>
+    <p class="lede">
+      {{ message or "В каталоге нет записи с таким идентификатором." }}
+    </p>
+  </header>
+  <p><a href="/">Вернуться к поиску</a></p>
+</article>
+{% endblock %}
